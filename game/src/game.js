@@ -178,8 +178,8 @@ export class Game {
     const loc = q('loc', null);
     if (loc && this.map.locations.find((l) => l.id === loc)) {
       this.goToLocation(loc);
-    } else if (this.profile.pos && !q('new', false)) {
-      this.placeAt(this.profile.pos.x, this.profile.pos.z, this.profile.pos.yaw);
+    } else if (this.profile.pos && !q('new', false) && this.restoreSavedPos()) {
+      // позиция восстановлена по маршруту
     } else {
       this.placeAtStart();
     }
@@ -239,6 +239,18 @@ export class Game {
     this.input.handbrake = true; this.input.reverse = false;
     this.cameras.first = true;
     return { x, z, yaw };
+  }
+
+  // восстановление позиции из сохранения: старые сохранения без маршрута и битые данные не должны ронять запуск
+  restoreSavedPos() {
+    const pp = this.profile.pos;
+    try {
+      if (pp.routeId && this.map.routeById(pp.routeId) && Number.isFinite(pp.s)) {
+        this.placeAt(pp.routeId, pp.s, pp.dir || 1, pp.lane || 0);
+        return true;
+      }
+    } catch (e) { console.warn('restoreSavedPos:', e && e.message); }
+    return false;
   }
 
   placeAtStart() {
@@ -322,7 +334,9 @@ export class Game {
   saveProfile() {
     this.profile.odo = this.sim.odo; this.profile.driveTime = this.sim.driveTime;
     this.profile.delivered = this.nav.delivered; this.profile.earned = this.nav.earned;
-    this.profile.pos = { x: this.sim.x, z: this.sim.z, yaw: this.sim.yaw };
+    const rt = this.truck.route;
+    this.profile.pos = { x: this.sim.x, z: this.sim.z, yaw: this.sim.yaw,
+      routeId: rt ? rt.id : null, s: this.truck.routeS, dir: this.truck.dir, lane: this.truck.lane };
     storeSet('profile', this.profile);
   }
   saveSettings() { storeSet('settings', this.settings); }
