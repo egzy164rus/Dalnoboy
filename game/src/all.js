@@ -11316,7 +11316,10 @@ class Game {
     const q = this.params.get ? (n, d) => this.params.get(n, d) : (n, d) => (this.params[n] != null ? this.params[n] : d);
     this.getParam = q;
     // качество: по умолчанию — «высокое», на телефонах — по возможностям устройства
-    let qk = q('quality', this.settings.quality);
+    // телефон: сенсорный экран и малая сторона экрана; если игрок сам не выбирал качество, ставим «низкое»
+    const isPhone = (navigator.maxTouchPoints || 0) > 0 && Math.min(window.screen ? window.screen.width : 9999, window.screen ? window.screen.height : 9999) < 1024;
+    const savedQuality = storeGet('settings', {}).quality;
+    let qk = q('quality', savedQuality || (isPhone ? 'low' : this.settings.quality));
     if (!QUALITY_PRESETS[qk]) qk = 'high';
     this.qualityName = qk;
     this.quality = { ...QUALITY_PRESETS[qk] };
