@@ -1,0 +1,13 @@
+{
+  "name": "euro-haul-mobile",
+  "version": "1.0.0",
+  "description": "ЕвроРейс — мобильная 3D-игра о дальних грузоперевозках по Европе (Three.js, WebGL2, PWA + Android-оболочка)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "build": "node tools/build.mjs",
+    "test": "node build/tests/run_tests.mjs"
+  },
+  "license": "MIT"
+}

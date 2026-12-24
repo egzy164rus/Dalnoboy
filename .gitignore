@@ -1,0 +1,9 @@
+# сборка и тестовые артефакты (собираются командой node tools/build.mjs)
+build/
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+*.log
+.cache/
+.DS_Store

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>ЕвроРейс — Euro Haul</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b0f14">
+<meta name="description" content="ЕвроРейс — 3D-симулятор дальних грузоперевозок: тягачи, полуприцепы, погода, пять регионов в одном мире.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/textures/ui/icon.png">
+<link rel="apple-touch-icon" href="assets/textures/ui/icon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <div id="game"></div>
+  <div id="ui"></div>
+  <div id="loading">
+    <div class="load-box">
+      <div class="logo"><span class="logo-e">ЕВРО</span><span class="logo-r">РЕЙС</span></div>
+      <div class="logo-sub">EURO HAUL · симулятор дальних перевозок</div>
+      <div class="bar"><div class="bar-fill" id="load-fill"></div></div>
+      <div class="load-text" id="load-text">Загрузка…</div>
+      <div class="load-tip" id="load-tip"></div>
+      <button class="btn primary big hidden" id="load-start">ПОЕХАЛИ</button>
+    </div>
+  </div>
+</div>
+<!-- Скрипты подключаются обычными тегами (без ES-модулей), чтобы игра запускалась и прямо из папки файла index.html -->
+<script src="lib/three.bundle.js"></script>
+<script src="src/all.js?v=1798117071"></script>
+</body>
+</html>
